@@ -13,6 +13,8 @@ import {
   LogOut
 } from 'lucide-react';
 
+import ThemeToggle from '@/components/ui/ThemeToggle';
+
 export default function AdminNav() {
   const pathname = usePathname();
 
@@ -26,19 +28,19 @@ export default function AdminNav() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 glass-panel border-b border-indigo-500/20 bg-slate-950/90">
+    <header className="sticky top-0 z-50 glass-panel border-b border-[var(--border-main)] bg-[var(--bg-main)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
         {/* Branding */}
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center font-bold text-white shadow-lg shadow-indigo-500/30">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#3673FC] to-[#1F52F1] flex items-center justify-center font-bold text-white shadow-lg shadow-[#3673FC]/30">
             <ShieldAlert className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-extrabold text-lg text-white">
-                Takumi<span className="text-indigo-400">SSW</span>
+              <span className="font-extrabold text-lg text-[var(--text-header)]">
+                Takumi<span className="text-[#3673FC]">SSW</span>
               </span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#3673FC]/15 text-[#3673FC] border border-[#3673FC]/30">
                 PANEL ADMIN
               </span>
             </div>
@@ -49,16 +51,17 @@ export default function AdminNav() {
         <div className="flex items-center gap-3">
           <Link
             href="/dashboard"
-            className="text-xs text-slate-400 hover:text-cyan-400 transition-colors flex items-center gap-1"
+            className="text-xs text-[var(--text-desc)] hover:text-[#3673FC] font-semibold transition-colors flex items-center gap-1 hidden sm:flex"
           >
             <span>Layar Member</span>
           </Link>
+          <ThemeToggle />
           <button
             onClick={() => {
               document.cookie = 'takumi_session=; path=/; max-age=0';
               window.location.href = '/login';
             }}
-            className="px-3 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-semibold hover:bg-rose-500/20 transition-all flex items-center gap-1.5 cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 dark:bg-rose-500/10 dark:border-rose-500/20 dark:text-rose-300 text-xs font-semibold hover:bg-rose-100 transition-all flex items-center gap-1.5 cursor-pointer ml-1"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Keluar</span>
@@ -67,7 +70,7 @@ export default function AdminNav() {
       </div>
 
       {/* Admin Subnav */}
-      <div className="border-t border-slate-800/80 px-4 sm:px-6 bg-slate-900/60 overflow-x-auto">
+      <div className="border-t border-[var(--border-main)] px-4 sm:px-6 bg-[var(--bg-subcard)] overflow-x-auto">
         <div className="max-w-7xl mx-auto flex items-center gap-1 py-1.5 min-w-max">
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -77,10 +80,10 @@ export default function AdminNav() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-2 ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 ${
                   isActive
-                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                    ? 'btn-brand-primary'
+                    : 'text-[var(--text-desc)] hover:text-[var(--text-header)] hover:bg-[var(--border-main)]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />

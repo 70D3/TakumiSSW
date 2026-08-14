@@ -1,40 +1,104 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
 @import "tailwindcss";
 
-:root {
-  --background: #080c14;
-  --foreground: #f8fafc;
-  --card-bg: #111827;
-  --card-border: #1e293b;
-  --primary-cyan: #06b6d4;
-  --primary-indigo: #6366f1;
-  --accent-amber: #f59e0b;
-  --accent-emerald: #10b981;
-  --accent-rose: #f43f5e;
+/* 
+ * Theme Color Tokens Mapped from Design Reference Images:
+ * 1. Shades of Gray (Black-100 to Black-60 for Dark, White-100 to White-60 for Light)
+ * 2. Brand Color Palette Scale (#3673FC for Primary Accent & Buttons)
+ */
+
+:root,
+.dark {
+  /* Neutral Palette - Dark Mode */
+  --bg-main: #0A0E15;
+  /* black-100 */
+  --bg-card: #212631;
+  /* black-90 */
+  --bg-subcard: #373F4E;
+  /* black-80 */
+  --border-main: #4E576A;
+  /* black-70 */
+  --border-subtle: #373F4E;
+  /* black-80 */
+  --text-header: #FFFFFF;
+  /* d.header */
+  --text-desc: #E0E4EB;
+  /* d.description */
+  --text-muted: #667085;
+  /* black-60 */
+  --text-reverse: #0A0E15;
+  /* d.reverse */
+
+  /* Brand Accent Scale */
+  --brand-100: #DAE7FF;
+  --brand-200: #BDD6FF;
+  --brand-300: #90BDFF;
+  --brand-400: #5B98FF;
+  --brand-500: #3673FC;
+  /* Main Primary Button */
+  --brand-600: #1F52F1;
+  /* Hover */
+  --brand-700: #173DDE;
+  /* Active / Pressed */
+  --brand-800: #1933B4;
+  --brand-900: #1B308D;
+}
+
+.light {
+  /* Neutral Palette - Light Mode */
+  --bg-main: #F1F5F9;
+  /* white-90 */
+  --bg-card: #FFFFFF;
+  /* white-100 */
+  --bg-subcard: #F8FAFC;
+  /* white-80 */
+  --border-main: #E2E8F0;
+  /* white-70 */
+  --border-subtle: #F1F5F9;
+  /* white-80 */
+  --text-header: #0F172A;
+  /* d.header */
+  --text-desc: #334155;
+  /* d.description */
+  --text-muted: #64748B;
+  /* black-60 / white-60 */
+  --text-reverse: #FFFFFF;
+  /* d.reverse */
+
+  /* Brand Accent Scale (Light mode overrides if any) */
+  --brand-100: #DAE7FF;
+  --brand-200: #BDD6FF;
+  --brand-300: #90BDFF;
+  --brand-400: #5B98FF;
+  --brand-500: #3673FC;
+  --brand-600: #1F52F1;
+  --brand-700: #173DDE;
+  --brand-800: #1933B4;
+  --brand-900: #1B308D;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
+  background-color: var(--bg-main);
+  color: var(--text-header);
   font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* Crisp Industrial Panel & Card Design Systems */
 .glass-panel {
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(51, 65, 85, 0.6);
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  background: var(--bg-card);
+  border: 1px solid var(--border-main);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .glass-card {
-  background: rgba(30, 41, 59, 0.7);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(71, 85, 105, 0.4);
+  background: var(--bg-subcard);
+  border: 1px solid var(--border-subtle);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .glass-card-hover {
@@ -43,21 +107,47 @@ body {
 
 .glass-card-hover:hover {
   transform: translateY(-2px);
-  border-color: rgba(6, 182, 212, 0.5);
-  box-shadow: 0 12px 24px -8px rgba(6, 182, 212, 0.15);
+  border-color: var(--brand-500);
+  box-shadow: 0 12px 24px -8px rgba(54, 115, 252, 0.25);
+}
+
+/* Brand Button Styling Utility */
+.btn-brand-primary {
+  background-color: var(--brand-500);
+  color: #FFFFFF;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px 0 rgba(54, 115, 252, 0.35);
+}
+
+.btn-brand-primary:hover {
+  background-color: var(--brand-600);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px 0 rgba(31, 82, 241, 0.45);
+}
+
+.btn-brand-primary:active {
+  background-color: var(--brand-700);
+  transform: translateY(0);
 }
 
 /* Japanese Furigana Ruby Typography */
 ruby {
   ruby-align: center;
+  font-style: normal;
 }
 
 rt {
   font-family: 'Noto Sans JP', sans-serif;
-  font-size: 0.68em;
-  color: #38bdf8;
+  font-size: 0.65em;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1;
+  color: #2563eb;
+  user-select: none;
+}
+
+.dark rt {
+  color: #67e8f9;
 }
 
 /* Custom Industrial Scrollbar */
@@ -67,16 +157,16 @@ rt {
 }
 
 ::-webkit-scrollbar-track {
-  background: #080c14;
+  background: var(--bg-main);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: var(--border-main);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: var(--text-muted);
 }
 
 /* 3D Card Flip Animation */
@@ -98,6 +188,6 @@ rt {
 
 /* Focus Ring Accessibility */
 *:focus-visible {
-  outline: 2px solid #06b6d4;
+  outline: 2px solid var(--brand-500);
   outline-offset: 2px;
 }

@@ -13,6 +13,7 @@ import {
   Bookmark
 } from 'lucide-react';
 import { RatingChoice } from '@/lib/srs';
+import FuriganaText from '@/components/ui/FuriganaText';
 
 export interface FlashcardItem {
   id: string;
@@ -98,16 +99,16 @@ export default function FlashcardDeck({
   return (
     <div className="max-w-xl mx-auto space-y-6">
       {/* Top Deck Info */}
-      <div className="flex items-center justify-between text-xs text-slate-400 px-2">
+      <div className="flex items-center justify-between text-xs text-[var(--text-desc)] px-2 font-medium">
         <div className="flex items-center gap-2">
-          <span className="font-semibold text-slate-200">
+          <span className="font-bold text-[var(--text-header)]">
             Kartu {currentIndex + 1} dari {cards.length}
           </span>
-          <span className="px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 font-bold">
+          <span className="px-2.5 py-0.5 rounded-md bg-[#3673FC]/15 text-[#3673FC] border border-[#3673FC]/30 font-bold">
             Box Level {currentCard.box_level}
           </span>
         </div>
-        <span className="text-cyan-400 font-semibold">{currentCard.category}</span>
+        <span className="text-[#3673FC] font-bold">{currentCard.category}</span>
       </div>
 
       {/* 3D Flashcard */}
@@ -121,16 +122,16 @@ export default function FlashcardDeck({
           }`}
         >
           {/* FRONT SIDE */}
-          <div className="absolute inset-0 backface-hidden glass-panel p-8 rounded-3xl border border-slate-800 flex flex-col items-center justify-between text-center bg-gradient-to-b from-slate-900 via-slate-900 to-cyan-950/20 shadow-2xl group-hover:border-cyan-500/40 transition-colors">
-            <div className="w-full flex items-center justify-between text-xs text-slate-400">
-              <span className="truncate max-w-[200px]">{currentCard.moduleTitle}</span>
+          <div className="absolute inset-0 backface-hidden glass-panel p-8 rounded-3xl border border-[var(--border-main)] flex flex-col items-center justify-between text-center bg-[var(--bg-card)] shadow-xl group-hover:border-[#3673FC]/60 transition-colors">
+            <div className="w-full flex items-center justify-between text-xs text-[var(--text-desc)]">
+              <span className="truncate max-w-[200px] font-semibold">{currentCard.moduleTitle}</span>
               <button
                 onClick={handleAudioPlay}
                 className={`p-2.5 rounded-xl ${
                   isPlayingAudio
-                    ? 'bg-cyan-500 text-white animate-pulse'
-                    : 'bg-slate-800 hover:bg-slate-700 text-cyan-400'
-                } border border-slate-700 transition-all`}
+                    ? 'bg-[#3673FC] text-white animate-pulse'
+                    : 'bg-[var(--bg-subcard)] hover:bg-[var(--border-main)] text-[#3673FC]'
+                } border border-[var(--border-main)] transition-all cursor-pointer`}
                 title="Putar Suara Pelafalan"
               >
                 <Volume2 className="w-5 h-5" />
@@ -138,52 +139,52 @@ export default function FlashcardDeck({
             </div>
 
             <div className="my-auto py-6">
-              <span className="text-sm font-bold text-cyan-400 block mb-1">
+              <span className="text-base font-extrabold text-[#3673FC] block mb-2 tracking-wide">
                 {currentCard.furigana}
               </span>
-              <h2 className="text-4xl sm:text-5xl font-extrabold text-white tracking-wider">
+              <h2 className="text-4xl sm:text-5xl font-extrabold text-[var(--text-header)] tracking-wider">
                 {currentCard.kanji}
               </h2>
             </div>
 
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-400">
-              <RotateCw className="w-4 h-4 text-cyan-400 animate-spin-slow" />
+            <div className="flex items-center gap-2 text-xs font-bold text-[var(--text-desc)]">
+              <RotateCw className="w-4 h-4 text-[#3673FC] animate-spin-slow" />
               <span>Klik kartu untuk balik & lihat arti</span>
             </div>
           </div>
 
           {/* BACK SIDE */}
-          <div className="absolute inset-0 backface-hidden rotate-y-180 glass-panel p-8 rounded-3xl border border-cyan-500/40 flex flex-col items-center justify-between text-center bg-slate-900 shadow-2xl">
-            <div className="w-full text-right text-xs text-slate-400">
+          <div className="absolute inset-0 backface-hidden rotate-y-180 glass-panel p-8 rounded-3xl border border-[#3673FC]/40 flex flex-col items-center justify-between text-center bg-[var(--bg-card)] shadow-xl">
+            <div className="w-full text-right text-xs text-[var(--text-desc)] font-medium">
               <span>Klik kartu untuk kembali</span>
             </div>
 
             <div className="my-auto py-4 space-y-4 w-full">
               <div>
-                <span className="text-xs font-semibold text-slate-400 block mb-1">
+                <span className="text-xs font-bold text-[var(--text-desc)] block mb-1">
                   Arti Bahasa Indonesia:
                 </span>
-                <h3 className="text-2xl font-extrabold text-emerald-300">
+                <h3 className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-300">
                   {currentCard.indonesian_meaning}
                 </h3>
               </div>
 
               {currentCard.sample_sentence_jp && (
-                <div className="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800 text-left">
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
+                <div className="bg-[var(--bg-subcard)] p-3.5 rounded-xl border border-[var(--border-main)] text-left">
+                  <span className="text-[10px] uppercase font-bold text-[var(--text-desc)] block mb-1">
                     Contoh Kalimat Pabrik:
                   </span>
-                  <p className="text-xs text-white font-medium mb-1">
-                    {currentCard.sample_sentence_jp}
+                  <p className="text-xs text-[var(--text-header)] font-medium mb-1 leading-relaxed">
+                    <FuriganaText text={currentCard.sample_sentence_jp} />
                   </p>
-                  <p className="text-[11px] text-slate-400 italic">
+                  <p className="text-[11px] text-[var(--text-desc)] italic">
                     {currentCard.sample_sentence_id}
                   </p>
                 </div>
               )}
             </div>
 
-            <div className="text-[11px] text-indigo-300 font-semibold">
+            <div className="text-[11px] text-[#3673FC] font-bold">
               Pilih tingkat pemahaman Anda di bawah 👇
             </div>
           </div>
@@ -194,25 +195,25 @@ export default function FlashcardDeck({
       <div className="grid grid-cols-3 gap-3 pt-2">
         <button
           onClick={() => handleRating('forget')}
-          className="py-3 px-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold transition-all flex flex-col items-center gap-1 group"
+          className="py-3 px-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 dark:text-rose-300 dark:border-rose-500/30 text-xs font-bold transition-all flex flex-col items-center gap-1 group cursor-pointer shadow-sm"
         >
-          <XCircle className="w-5 h-5 text-rose-400 group-hover:scale-110 transition-transform" />
+          <XCircle className="w-5 h-5 text-rose-500 dark:text-rose-400 group-hover:scale-110 transition-transform" />
           <span>❌ Lupa (Box 1)</span>
         </button>
 
         <button
           onClick={() => handleRating('doubt')}
-          className="py-3 px-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-bold transition-all flex flex-col items-center gap-1 group"
+          className="py-3 px-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100 dark:bg-amber-500/10 dark:hover:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30 text-xs font-bold transition-all flex flex-col items-center gap-1 group cursor-pointer shadow-sm"
         >
-          <HelpCircle className="w-5 h-5 text-amber-400 group-hover:scale-110 transition-transform" />
+          <HelpCircle className="w-5 h-5 text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform" />
           <span>🤔 Ragu-Ragu</span>
         </button>
 
         <button
           onClick={() => handleRating('know')}
-          className="py-3 px-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold transition-all flex flex-col items-center gap-1 group"
+          className="py-3 px-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/30 text-xs font-bold transition-all flex flex-col items-center gap-1 group cursor-pointer shadow-sm"
         >
-          <CheckCircle2 className="w-5 h-5 text-emerald-400 group-hover:scale-110 transition-transform" />
+          <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform" />
           <span>✅ Hafal! (+1 Box)</span>
         </button>
       </div>

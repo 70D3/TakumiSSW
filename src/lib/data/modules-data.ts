@@ -38,14 +38,14 @@ export const INITIAL_MODULES: ModuleDetail[] = [
                 kanji: '保護具',
                 furigana: 'ほごぐ (Hokogu)',
                 meaning: 'Alat Pelindung Diri (APD)',
-                sampleJP: '作業前に必ず保護具を着用してください。',
+                sampleJP: '作業[さぎょう]前[まえ]に必[かなら]ず保護具[ほごぐ]を着用[ちゃくよう]してください。',
                 sampleID: 'Harap selalu gunakan APD sebelum memulai pekerjaan.'
               },
               {
                 kanji: '安全靴',
                 furigana: 'あんぜんぐつ (Anzengutsu)',
                 meaning: 'Sepatu Keselamatan (Safety Shoes)',
-                sampleJP: '重い材料を落としても安全靴が足を守ります。',
+                sampleJP: '重[おも]い材料[ざいりょう]を落[お]としても安全靴[あんぜんぐつ]が足[あし]を守[まも]ります。',
                 sampleID: 'Sepatu safety melindungi kaki bahkan jika material berat terjatuh.'
               }
             ]
@@ -57,14 +57,14 @@ export const INITIAL_MODULES: ModuleDetail[] = [
                 kanji: '保護メガネ',
                 furigana: 'ほごめがね (Hogo Megane)',
                 meaning: 'Kacamata Pelindung / Safety Glasses',
-                sampleJP: '切削作業中は保護メガネを外さないでください。',
+                sampleJP: '切削[せっさく]作業[さぎょう]中[ちゅう]は保護[ほご]メガネを外[はず]さないでください。',
                 sampleID: 'Jangan melepas kacamata pelindung selama pemotongan metal.'
               },
               {
                 kanji: '安全帽',
                 furigana: 'あんぜんぼう (Anzenbou)',
                 meaning: 'Helm Keselamatan / Safety Helmet',
-                sampleJP: '頭部を保護するために安全帽のあご紐をしっかり締めます。',
+                sampleJP: '頭部[とうぶ]を保護[ほご]するために安全帽[あんぜんぼう]のあご紐[ひも]をしっかり締[し]めます。',
                 sampleID: 'Kencangkan tali dagu helm safety untuk melindungi kepala.'
               }
             ]
@@ -81,14 +81,14 @@ export const INITIAL_MODULES: ModuleDetail[] = [
                 kanji: '整理',
                 furigana: 'せいり (Seiri)',
                 meaning: 'Pemilahan (Memisahkan barang perlu dan tidak perlu)',
-                sampleJP: '不要なものを処分して整理を行います。',
+                sampleJP: '不要[ふよう]なものを処分[しょぶん]して整理[せいり]を行[おこな]います。',
                 sampleID: 'Lakukan pemilahan dengan membuang barang yang tidak diperlukan.'
               },
               {
                 kanji: '整頓',
                 furigana: 'せいとん (Seiton)',
                 meaning: 'Penataan (Menaruh barang pada tempatnya dengan label)',
-                sampleJP: '工具は使ったら元の場所に整頓します。',
+                sampleJP: '工具[こうぐ]は使[つか]ったら元[もと]の場所[ばしょ]に整頓[せいとん]します。',
                 sampleID: 'Rapikan alat ke tempat semula setelah digunakan.'
               }
             ]
@@ -103,7 +103,7 @@ export const INITIAL_MODULES: ModuleDetail[] = [
         kanji: '保護具',
         furigana: 'ほごぐ',
         indonesian_meaning: 'Alat Pelindung Diri (APD)',
-        sample_sentence_jp: '作業前に必ず保護具を着用してください。',
+        sample_sentence_jp: '作業[さぎょう]前[まえ]に必[かなら]ず保護具[ほごぐ]を着用[ちゃくよう]してください。',
         sample_sentence_id: 'Gunakan APD sebelum bekerja.'
       },
       {
@@ -112,7 +112,7 @@ export const INITIAL_MODULES: ModuleDetail[] = [
         kanji: '安全靴',
         furigana: 'あんぜんぐつ',
         indonesian_meaning: 'Sepatu Safety',
-        sample_sentence_jp: '安全靴を履いて工場に入ります。',
+        sample_sentence_jp: '安全靴[あんぜんぐつ]を履[は]いて工場[こうじょう]に入[はい]ります。',
         sample_sentence_id: 'Masuk pabrik memakai sepatu safety.'
       },
       {
@@ -121,7 +121,7 @@ export const INITIAL_MODULES: ModuleDetail[] = [
         kanji: '整理整頓',
         furigana: 'せいりせいとん',
         indonesian_meaning: 'Pemilahan dan Penataan Barang',
-        sample_sentence_jp: '作業場所の整理整頓を徹底しましょう。',
+        sample_sentence_jp: '作業[さぎょう]場所[ばしょ]の整理[せいり]整頓[せいとん]を徹底[てってい]しましょう。',
         sample_sentence_id: 'Mari terapkan pemilahan dan penataan area kerja.'
       }
     ]
@@ -146,14 +146,14 @@ export const INITIAL_MODULES: ModuleDetail[] = [
                 kanji: '旋盤',
                 furigana: 'せんばん (Senban)',
                 meaning: 'Mesin Bubut (Lathe Machine)',
-                sampleJP: '旋盤を使ってシャフトの外径を削ります。',
+                sampleJP: '旋盤[せんばん]を使[つか]ってシャフトの外径[がいけい]を削[けず]ります。',
                 sampleID: 'Mengikis diameter luar shaft menggunakan mesin bubut.'
               },
               {
                 kanji: '切削',
                 furigana: 'せっさく (Sessaku)',
                 meaning: 'Pemesinan / Menyayat Logam (Cutting)',
-                sampleJP: '切削油をかけながら加工を行います。',
+                sampleJP: '切削[せっさく]油[ゆ]をかけながら加工[かこう]を行[おこな]います。',
                 sampleID: 'Lakukan pemotongan sambil menyiramkan oli pemotong.'
               }
             ]
@@ -170,14 +170,14 @@ export const INITIAL_MODULES: ModuleDetail[] = [
                 kanji: '外径',
                 furigana: 'がいけい (Gaikei)',
                 meaning: 'Diameter Luar (Outer Diameter)',
-                sampleJP: '外径マイクロメータで正確に寸法を測ります。',
+                sampleJP: '外径[がいけい]マイクロメータで正確[せいかく]に寸法[すんぽう]を測[はか]ります。',
                 sampleID: 'Ukur dimensi dengan tepat menggunakan micrometer luar.'
               },
               {
                 kanji: '寸法',
                 furigana: 'すんぽう (Sunpou)',
                 meaning: 'Dimensi / Ukuran (Dimension)',
-                sampleJP: '図面どおりの寸法に仕上げてください。',
+                sampleJP: '図面[ずめん]どおりの寸法[すんぽう]に仕上[しあ]げてください。',
                 sampleID: 'Selesaikan pekerjaan sesuai dimensi pada gambar teknik.'
               }
             ]
@@ -192,7 +192,7 @@ export const INITIAL_MODULES: ModuleDetail[] = [
         kanji: '旋盤',
         furigana: 'せんばん',
         indonesian_meaning: 'Mesin Bubut',
-        sample_sentence_jp: '旋盤で金属を削ります。',
+        sample_sentence_jp: '旋盤[せんばん]で金属[きんぞく]を削[けず]ります。',
         sample_sentence_id: 'Mengikis logam dengan mesin bubut.'
       },
       {
@@ -201,7 +201,7 @@ export const INITIAL_MODULES: ModuleDetail[] = [
         kanji: '寸法',
         furigana: 'すんぽう',
         indonesian_meaning: 'Ukuran / Dimensi',
-        sample_sentence_jp: '寸法を確認してください。',
+        sample_sentence_jp: '寸法[すんぽう]を確認[かくにん]してください。',
         sample_sentence_id: 'Harap periksa dimensinya.'
       }
     ]
@@ -226,14 +226,14 @@ export const INITIAL_MODULES: ModuleDetail[] = [
                 kanji: '溶接',
                 furigana: 'ようせつ (Yousetsu)',
                 meaning: 'Pengelasan / Welding',
-                sampleJP: 'アーク溶接には遮光面が必要です。',
+                sampleJP: 'アーク溶接[ようせつ]には遮光[しゃこう]面[めん]が必要[ひつよう]です。',
                 sampleID: 'Pengelasan arc membutuhkan topeng pelindung cahaya.'
               },
               {
                 kanji: '欠陥',
                 furigana: 'けっかん (Kekkan)',
                 meaning: 'Cacat / Kerusakan (Defect)',
-                sampleJP: '溶接部に欠陥がないか目視検査します。',
+                sampleJP: '溶接[ようせつ]部[ぶ]に欠陥[けっかん]がないか目視[もくし]検査[けんさ]します。',
                 sampleID: 'Periksa secara visual apakah ada cacat pada bagian pengelasan.'
               }
             ]
@@ -248,7 +248,7 @@ export const INITIAL_MODULES: ModuleDetail[] = [
         kanji: '溶接',
         furigana: 'ようせつ',
         indonesian_meaning: 'Pengelasan',
-        sample_sentence_jp: '溶接作業を始めます。',
+        sample_sentence_jp: '溶接[ようせつ]作業[さぎょう]を始[はじ]めます。',
         sample_sentence_id: 'Memulai pekerjaan pengelasan.'
       }
     ]

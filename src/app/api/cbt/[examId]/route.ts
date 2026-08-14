@@ -22,11 +22,8 @@ export async function GET(
 ) {
   const { examId } = await params;
 
-  // Double shuffling: shuffle questions order + shuffle options (A, B, C, D)
-  const randomizedQuestions = shuffleArray(INITIAL_CBT_QUESTIONS).map((q) => ({
-    ...q,
-    options: shuffleArray(q.options)
-  }));
+  // Shuffle questions order per session, keep options fixed A, B, C, D
+  const randomizedQuestions = shuffleArray(INITIAL_CBT_QUESTIONS);
 
   return NextResponse.json({
     exam: INITIAL_CBT_EXAM,
