@@ -53,9 +53,9 @@ export default function ModuleDetailPage({
           <div className="flex items-center gap-3">
             <Link
               href="/flashcards"
-              className="px-3.5 py-1.5 rounded-xl bg-[#3673FC]/20 text-[#BDD6FF] text-xs font-semibold border border-[#3673FC]/30 hover:bg-[#3673FC]/30 transition-all flex items-center gap-1.5"
+              className="px-3.5 py-1.5 rounded-xl btn-brand-primary text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
             >
-              <Bookmark className="w-4 h-4 text-[#5B98FF]" />
+              <Bookmark className="w-4 h-4 text-white" />
               <span className="hidden sm:inline">Latihan Flashcards</span>
             </Link>
             <ThemeToggle />

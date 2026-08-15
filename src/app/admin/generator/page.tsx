@@ -96,68 +96,68 @@ export default function AdminAIGeneratorPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080c14] text-slate-100 selection:bg-purple-500 selection:text-white">
+    <div className="min-h-screen bg-[var(--bg-main)] text-[var(--text-header)] selection:bg-[#3673FC] selection:text-white transition-colors duration-250">
       <AdminNav />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
         {/* Title Header */}
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-purple-500/10 border border-purple-500/20 text-[11px] font-semibold text-purple-300 mb-2">
-            <Cpu className="w-3.5 h-3.5 text-purple-400" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-purple-500/15 border border-purple-500/30 text-[11px] font-bold text-purple-600 dark:text-purple-300 mb-2">
+            <Cpu className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400" />
             <span>AI-Assisted Question Generator</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-header)]">
             AI Question Generator (Gemini API)
           </h1>
-          <p className="text-slate-400 text-xs sm:text-sm mt-1">
+          <p className="text-[var(--text-desc)] text-xs sm:text-sm mt-1 font-medium">
             Ubah dokumen modul pembelajaran secara otomatis menjadi Bank Soal CBT lengkap dengan kunci jawaban, pilihan acak, dan pembahasan kanji.
           </p>
         </div>
 
         {/* Alerts */}
         {errorMsg && (
-          <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2.5">
+          <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-300 text-xs flex items-start gap-2.5">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         {successMsg && (
-          <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-start gap-2.5">
+          <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 text-xs flex items-start gap-2.5">
             <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{successMsg}</span>
           </div>
         )}
 
         {/* Generator Form Section */}
-        <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-purple-500/30 bg-gradient-to-r from-slate-900 via-slate-900 to-purple-950/20 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <Zap className="w-4 h-4 text-purple-400" />
+        <div className="glass-panel p-6 sm:p-8 rounded-3xl border border-[var(--border-main)] space-y-6 shadow-sm">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-main)] pb-4">
+            <h2 className="text-base font-bold text-[var(--text-header)] flex items-center gap-2">
+              <Zap className="w-4 h-4 text-purple-600 dark:text-purple-400" />
               <span>Input Modul & Pengaturan Generator AI</span>
             </h2>
 
             {/* Presets */}
-            <div className="flex items-center gap-2">
-              <span className="text-[11px] text-slate-400 font-semibold">Contoh Modul:</span>
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-[11px] text-[var(--text-muted)] font-semibold">Contoh Modul:</span>
               <button
                 type="button"
                 onClick={() => handleLoadSample('K3')}
-                className="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-cyan-300 text-[11px] font-semibold border border-slate-700 transition-all"
+                className="px-2.5 py-1 rounded-md bg-[var(--bg-subcard)] hover:bg-[var(--border-main)] text-[#3673FC] text-[11px] font-bold border border-[var(--border-main)] transition-all cursor-pointer"
               >
                 Sample K3
               </button>
               <button
                 type="button"
                 onClick={() => handleLoadSample('MACHINING')}
-                className="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-indigo-300 text-[11px] font-semibold border border-slate-700 transition-all"
+                className="px-2.5 py-1 rounded-md bg-[var(--bg-subcard)] hover:bg-[var(--border-main)] text-purple-600 dark:text-purple-300 text-[11px] font-bold border border-[var(--border-main)] transition-all cursor-pointer"
               >
                 Sample Permesinan
               </button>
               <button
                 type="button"
                 onClick={() => handleLoadSample('WELDING')}
-                className="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-amber-300 text-[11px] font-semibold border border-slate-700 transition-all"
+                className="px-2.5 py-1 rounded-md bg-[var(--bg-subcard)] hover:bg-[var(--border-main)] text-amber-600 dark:text-amber-300 text-[11px] font-bold border border-[var(--border-main)] transition-all cursor-pointer"
               >
                 Sample Pengelasan
               </button>
@@ -167,7 +167,7 @@ export default function AdminAIGeneratorPage() {
           <form onSubmit={handleGenerate} className="space-y-6">
             {/* Textarea Input Modul */}
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label className="block text-xs font-semibold text-[var(--text-desc)] mb-1.5">
                 Teks Modul Pembelajaran (Bahasa Jepang / Indonesia) <span className="text-rose-400">*</span>
               </label>
               <textarea
@@ -176,20 +176,20 @@ export default function AdminAIGeneratorPage() {
                 placeholder="Tempelkan paragraf materi modul di sini..."
                 value={moduleText}
                 onChange={(e) => setModuleText(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-700/80 rounded-2xl p-4 text-xs text-white placeholder-slate-500 font-mono focus:outline-none focus:border-purple-500 transition-all"
+                className="w-full bg-[var(--bg-subcard)] border border-[var(--border-main)] rounded-2xl p-4 text-xs text-[var(--text-header)] placeholder-[var(--text-muted)] font-mono focus:outline-none focus:border-[#3673FC] transition-all"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {/* Category Select */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-[var(--text-desc)] mb-1.5">
                   Kategori Sub-Sektor
                 </label>
                 <select
                   value={category}
                   onChange={(e: any) => setCategory(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-purple-500 transition-all"
+                  className="w-full bg-[var(--bg-subcard)] border border-[var(--border-main)] rounded-xl px-3.5 py-2.5 text-xs text-[var(--text-header)] focus:outline-none focus:border-[#3673FC] transition-all cursor-pointer font-medium"
                 >
                   <option value="K3">Keselamatan & K3 (安全衛生 & 5S)</option>
                   <option value="MACHINING">Permesinan (機械加工)</option>
@@ -200,8 +200,8 @@ export default function AdminAIGeneratorPage() {
 
               {/* Question Count */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
-                  Jumlah Soal yang Dihasilkan: <strong className="text-purple-400">{questionCount} Soal</strong>
+                <label className="block text-xs font-semibold text-[var(--text-desc)] mb-1.5">
+                  Jumlah Soal yang Dihasilkan: <strong className="text-[#3673FC]">{questionCount} Soal</strong>
                 </label>
                 <input
                   type="range"
@@ -209,21 +209,21 @@ export default function AdminAIGeneratorPage() {
                   max={20}
                   value={questionCount}
                   onChange={(e) => setQuestionCount(Number(e.target.value))}
-                  className="w-full accent-purple-500 cursor-pointer mt-2"
+                  className="w-full accent-[#3673FC] cursor-pointer mt-2"
                 />
               </div>
 
               {/* Feature Checkbox */}
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-[var(--text-desc)] mb-1.5">
                   Opsi Tambahan AI
                 </label>
-                <label className="flex items-center gap-2 cursor-pointer mt-2 text-xs text-slate-300">
+                <label className="flex items-center gap-2 cursor-pointer mt-2 text-xs text-[var(--text-desc)] font-medium">
                   <input
                     type="checkbox"
                     checked={includeAudio}
                     onChange={(e) => setIncludeAudio(e.target.checked)}
-                    className="w-4 h-4 rounded accent-purple-500"
+                    className="w-4 h-4 rounded accent-[#3673FC]"
                   />
                   <span>Sediakan Naskah Audio Choukai & Kanji Breakdown</span>
                 </label>
@@ -235,7 +235,7 @@ export default function AdminAIGeneratorPage() {
               <button
                 type="submit"
                 disabled={isGenerating}
-                className="w-full sm:w-auto px-7 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-xl shadow-purple-600/25 transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full sm:w-auto px-7 py-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-lg shadow-purple-600/25 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isGenerating ? (
                   <>
@@ -257,15 +257,15 @@ export default function AdminAIGeneratorPage() {
         {generatedQuestions.length > 0 && (
           <div className="space-y-6">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+              <h2 className="text-lg font-bold text-[var(--text-header)] flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 <span>Hasil Generasi Soal AI ({generatedQuestions.length} Soal)</span>
               </h2>
 
               <button
                 onClick={handleSaveToBank}
                 disabled={isSaving}
-                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-600/20 transition-all flex items-center gap-2 disabled:opacity-50"
+                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg shadow-emerald-600/20 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {isSaving ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -282,18 +282,18 @@ export default function AdminAIGeneratorPage() {
               {generatedQuestions.map((q, idx) => (
                 <div
                   key={q.id || idx}
-                  className="glass-panel p-6 rounded-2xl border border-slate-800 space-y-4"
+                  className="glass-panel p-6 rounded-2xl border border-[var(--border-main)] space-y-4 shadow-sm"
                 >
-                  <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                    <span className="text-xs font-bold text-purple-300">
+                  <div className="flex items-center justify-between border-b border-[var(--border-main)] pb-3">
+                    <span className="text-xs font-bold text-[#3673FC]">
                       Hasil AI Soal #{idx + 1}
                     </span>
-                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded bg-[var(--bg-subcard)] text-[var(--text-desc)] border border-[var(--border-main)]">
                       {q.module_category}
                     </span>
                   </div>
 
-                  <div className="text-sm font-bold text-white leading-relaxed">
+                  <div className="text-sm font-bold text-[var(--text-header)] leading-relaxed">
                     {q.question_text}
                   </div>
 
@@ -303,18 +303,18 @@ export default function AdminAIGeneratorPage() {
                         key={opt.id}
                         className={`p-3 rounded-xl border flex items-center gap-2 ${
                           opt.id === q.correct_option_id
-                            ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300 font-bold'
-                            : 'bg-slate-900 border-slate-800 text-slate-400'
+                            ? 'bg-emerald-500/15 border-emerald-500/50 text-[var(--text-header)] font-bold'
+                            : 'bg-[var(--bg-subcard)] border-[var(--border-main)] text-[var(--text-desc)]'
                         }`}
                       >
-                        <span className="font-bold">{opt.id}.</span>
+                        <span className={opt.id === q.correct_option_id ? 'text-emerald-700 dark:text-emerald-400 font-extrabold' : 'font-bold'}>{opt.id}.</span>
                         <span>{opt.text}</span>
                       </div>
                     ))}
                   </div>
 
-                  <div className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 space-y-1">
-                    <span className="font-bold text-purple-400 block">💡 Pembahasan AI:</span>
+                  <div className="p-3.5 rounded-xl bg-[var(--bg-subcard)] border border-[var(--border-main)] text-xs text-[var(--text-desc)] space-y-1 font-medium">
+                    <span className="font-bold text-[#3673FC] block">💡 Pembahasan AI:</span>
                     <p>{q.explanation}</p>
                   </div>
                 </div>

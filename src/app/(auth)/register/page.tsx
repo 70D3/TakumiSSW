@@ -14,6 +14,7 @@ import {
   CheckCircle2,
   Loader2
 } from 'lucide-react';
+import ThemeToggle from '@/components/ui/ThemeToggle';
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -82,43 +83,48 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090d16] text-slate-100 flex items-center justify-center p-4 selection:bg-cyan-500 selection:text-slate-950">
+    <div className="min-h-screen bg-[var(--bg-main)] text-[var(--text-header)] flex items-center justify-center p-4 selection:bg-[#3673FC] selection:text-white transition-colors duration-250 relative">
+      {/* Top Right Theme Toggle */}
+      <div className="absolute top-4 right-4 sm:top-6 sm:right-6">
+        <ThemeToggle />
+      </div>
+
       <div className="w-full max-w-md">
         {/* Header Branding */}
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 mb-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-indigo-600 flex items-center justify-center font-bold text-white shadow-lg shadow-cyan-500/20">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#3673FC] to-[#1F52F1] flex items-center justify-center font-bold text-white shadow-lg shadow-[#3673FC]/30">
               匠
             </div>
-            <span className="font-extrabold text-2xl tracking-tight text-white">
-              Takumi<span className="text-cyan-400">SSW</span>
+            <span className="font-extrabold text-2xl tracking-tight text-[var(--text-header)]">
+              Takumi<span className="text-[#3673FC]">SSW</span>
             </span>
           </Link>
-          <h1 className="text-xl font-bold text-slate-200">Registrasi Member Baru</h1>
-          <p className="text-xs text-slate-400 mt-1">
+          <h1 className="text-xl font-bold text-[var(--text-header)]">Registrasi Member Baru</h1>
+          <p className="text-xs text-[var(--text-muted)] mt-1">
             Khusus Peserta Terdaftar Ujian Tokutei Ginou 2 Manufaktur
           </p>
         </div>
 
         {/* Info Card Whitelist */}
-        <div className="glass-card p-3.5 rounded-xl border border-cyan-500/30 bg-cyan-500/5 mb-6 flex items-start gap-3">
-          <ShieldCheck className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
-          <div className="text-xs text-cyan-200/90 leading-relaxed">
-            <span className="font-semibold text-cyan-300">Registrasi Terproteksi:</span> Anda harus memiliki kode <code className="bg-cyan-950 px-1 py-0.5 rounded text-cyan-300 font-mono">UserID</code> unik dari Admin untuk mendaftar. (Contoh Demo: <code className="bg-slate-800 px-1 rounded text-white">TG2-2026-001</code>)
+        <div className="glass-card p-3.5 rounded-xl border border-[#3673FC]/30 bg-[#3673FC]/10 mb-6 flex items-start gap-3">
+          <ShieldCheck className="w-5 h-5 text-[#3673FC] shrink-0 mt-0.5" />
+          <div className="text-xs text-[var(--text-desc)] leading-relaxed">
+            <span className="font-semibold text-[var(--text-header)]">Registrasi Terproteksi:</span> Anda harus memiliki kode <code className="bg-[var(--bg-subcard)] border border-[var(--border-main)] px-1 py-0.5 rounded text-[#3673FC] font-mono">UserID</code> unik dari Admin untuk mendaftar. (Contoh Demo: <code className="bg-[var(--bg-subcard)] border border-[var(--border-main)] px-1 py-0.5 rounded text-[var(--text-header)]">TG2-2026-001</code>)
           </div>
         </div>
 
         {/* Register Form Card */}
-        <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-2xl">
+        <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-[var(--border-main)] shadow-2xl">
           {errorMsg && (
-            <div className="mb-5 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2.5">
+            <div className="mb-5 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-300 text-xs flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{errorMsg}</span>
             </div>
           )}
 
           {successMsg && (
-            <div className="mb-5 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-start gap-2.5">
+            <div className="mb-5 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 text-xs flex items-start gap-2.5">
               <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{successMsg}</span>
             </div>
@@ -127,72 +133,72 @@ export default function RegisterPage() {
           <form onSubmit={handleRegister} className="space-y-4">
             {/* Input 1: UserID Code */}
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label className="block text-xs font-semibold text-[var(--text-desc)] mb-1.5">
                 UserID Unik (dari Admin) <span className="text-rose-400">*</span>
               </label>
               <div className="relative">
-                <KeyRound className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <KeyRound className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   required
                   placeholder="Contoh: TG2-2026-001"
                   value={userIdCode}
                   onChange={(e) => setUserIdCode(e.target.value)}
-                  className="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all font-mono"
+                  className="w-full bg-[var(--bg-subcard)] border border-[var(--border-main)] rounded-xl pl-10 pr-4 py-2.5 text-sm text-[var(--text-header)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#3673FC] focus:ring-1 focus:ring-[#3673FC] transition-all font-mono"
                 />
               </div>
             </div>
 
             {/* Input 2: Nama Lengkap */}
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label className="block text-xs font-semibold text-[var(--text-desc)] mb-1.5">
                 Nama Lengkap Peserta <span className="text-rose-400">*</span>
               </label>
               <div className="relative">
-                <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <User className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   required
                   placeholder="Masukkan nama lengkap Anda"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all"
+                  className="w-full bg-[var(--bg-subcard)] border border-[var(--border-main)] rounded-xl pl-10 pr-4 py-2.5 text-sm text-[var(--text-header)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#3673FC] focus:ring-1 focus:ring-[#3673FC] transition-all"
                 />
               </div>
             </div>
 
             {/* Input 3: Email */}
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label className="block text-xs font-semibold text-[var(--text-desc)] mb-1.5">
                 Alamat Email <span className="text-rose-400">*</span>
               </label>
               <div className="relative">
-                <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Mail className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="email"
                   required
                   placeholder="nama@email.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all"
+                  className="w-full bg-[var(--bg-subcard)] border border-[var(--border-main)] rounded-xl pl-10 pr-4 py-2.5 text-sm text-[var(--text-header)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#3673FC] focus:ring-1 focus:ring-[#3673FC] transition-all"
                 />
               </div>
             </div>
 
             {/* Input 4: Password */}
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+              <label className="block text-xs font-semibold text-[var(--text-desc)] mb-1.5">
                 Password Akun <span className="text-rose-400">*</span>
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-[var(--text-muted)] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="password"
                   required
                   placeholder="Minimal 6 karakter"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-all"
+                  className="w-full bg-[var(--bg-subcard)] border border-[var(--border-main)] rounded-xl pl-10 pr-4 py-2.5 text-sm text-[var(--text-header)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#3673FC] focus:ring-1 focus:ring-[#3673FC] transition-all"
                 />
               </div>
             </div>
@@ -201,7 +207,7 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full mt-2 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full mt-2 py-3 rounded-xl btn-brand-primary text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isSubmitting ? (
                 <>
@@ -218,9 +224,9 @@ export default function RegisterPage() {
           </form>
 
           {/* Footer Link */}
-          <div className="mt-6 pt-5 border-t border-slate-800 text-center text-xs text-slate-400">
+          <div className="mt-6 pt-5 border-t border-[var(--border-main)] text-center text-xs text-[var(--text-muted)]">
             Sudah memiliki akun?{' '}
-            <Link href="/login" className="text-cyan-400 font-semibold hover:underline">
+            <Link href="/login" className="text-[#3673FC] font-semibold hover:underline">
               Masuk di sini
             </Link>
           </div>

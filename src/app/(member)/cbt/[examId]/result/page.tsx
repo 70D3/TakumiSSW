@@ -205,15 +205,19 @@ export default function CBTResultPage({
                     const isUserChoice = userChoice === opt.id;
 
                     let cardStyle = 'bg-[var(--bg-subcard)] border-[var(--border-main)] text-[var(--text-desc)]';
+                    let badgeStyle = 'text-[var(--text-muted)] font-bold';
+
                     if (isKey) {
-                      cardStyle = 'bg-emerald-500/15 border-emerald-500/40 text-emerald-800 dark:text-emerald-200 font-bold';
+                      cardStyle = 'bg-emerald-500/15 border-emerald-500/50 text-[var(--text-header)] font-bold';
+                      badgeStyle = 'text-emerald-700 dark:text-emerald-400 font-extrabold';
                     } else if (isUserChoice && !isCorrect) {
-                      cardStyle = 'bg-rose-500/15 border-rose-500/40 text-rose-800 dark:text-rose-200 font-bold';
+                      cardStyle = 'bg-rose-500/15 border-rose-500/50 text-[var(--text-header)] font-bold';
+                      badgeStyle = 'text-rose-700 dark:text-rose-400 font-extrabold';
                     }
 
                     return (
                       <div key={opt.id} className={`p-3 rounded-xl border flex items-center gap-2 ${cardStyle}`}>
-                        <span className="font-bold">{opt.id}.</span>
+                        <span className={badgeStyle}>{opt.id}.</span>
                         <span>
                           <FuriganaText text={opt.text} />
                         </span>

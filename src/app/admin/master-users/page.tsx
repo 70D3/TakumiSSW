@@ -183,44 +183,44 @@ export default function AdminMasterUsersPage() {
   const pendingCount = totalCount - registeredCount;
 
   return (
-    <div className="min-h-screen bg-[#090d16] text-slate-100 selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-[var(--bg-main)] text-[var(--text-header)] selection:bg-[#3673FC] selection:text-white transition-colors duration-250">
       <AdminNav />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
         {/* Title Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-indigo-500/10 border border-indigo-500/20 text-[11px] font-semibold text-indigo-300 mb-2">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#3673FC]/15 border border-[#3673FC]/30 text-[11px] font-bold text-[#3673FC] mb-2">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Whitelist Master Data Registrasi</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--text-header)]">
               Kelola Master Data UserID
             </h1>
-            <p className="text-slate-400 text-xs sm:text-sm mt-1">
+            <p className="text-[var(--text-desc)] text-xs sm:text-sm mt-1 font-medium">
               Daftarkan kode UserID unik yang diizinkan untuk membuat akun member di LMS TakumiSSW.
             </p>
           </div>
 
           <button
             onClick={fetchUsers}
-            className="self-start sm:self-auto px-3.5 py-2 rounded-xl glass-card hover:bg-slate-800 text-slate-300 text-xs font-semibold border border-slate-700 transition-all flex items-center gap-2"
+            className="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-[var(--bg-subcard)] hover:bg-[var(--border-main)] text-[var(--text-header)] text-xs font-bold border border-[var(--border-main)] transition-all flex items-center gap-2 cursor-pointer shadow-sm"
           >
-            <RefreshCw className="w-4 h-4 text-indigo-400" />
+            <RefreshCw className="w-4 h-4 text-[#3673FC]" />
             <span>Refresh Data</span>
           </button>
         </div>
 
         {/* Alerts */}
         {errorMsg && (
-          <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2.5">
+          <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-300 text-xs flex items-start gap-2.5">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
           </div>
         )}
 
         {successMsg && (
-          <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-start gap-2.5">
+          <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-300 text-xs flex items-start gap-2.5">
             <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{successMsg}</span>
           </div>
@@ -228,46 +228,46 @@ export default function AdminMasterUsersPage() {
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="glass-panel p-5 rounded-2xl border border-slate-800 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center">
+          <div className="glass-panel p-5 rounded-2xl border border-[var(--border-main)] flex items-center gap-4 shadow-sm">
+            <div className="w-12 h-12 rounded-xl bg-[#3673FC]/15 border border-[#3673FC]/30 text-[#3673FC] flex items-center justify-center">
               <KeyRound className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-xs font-semibold text-slate-400">Total UserID Terdaftar</div>
-              <div className="text-2xl font-extrabold text-white mt-0.5">{totalCount}</div>
+              <div className="text-xs font-bold text-[var(--text-desc)]">Total UserID Terdaftar</div>
+              <div className="text-2xl font-extrabold text-[var(--text-header)] mt-0.5">{totalCount}</div>
             </div>
           </div>
 
-          <div className="glass-panel p-5 rounded-2xl border border-slate-800 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
+          <div className="glass-panel p-5 rounded-2xl border border-[var(--border-main)] flex items-center gap-4 shadow-sm">
+            <div className="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
               <CheckCircle2 className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-xs font-semibold text-slate-400">Sudah Punya Akun</div>
-              <div className="text-2xl font-extrabold text-emerald-400 mt-0.5">{registeredCount}</div>
+              <div className="text-xs font-bold text-[var(--text-desc)]">Sudah Punya Akun</div>
+              <div className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">{registeredCount}</div>
             </div>
           </div>
 
-          <div className="glass-panel p-5 rounded-2xl border border-slate-800 flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center">
+          <div className="glass-panel p-5 rounded-2xl border border-[var(--border-main)] flex items-center gap-4 shadow-sm">
+            <div className="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-500 dark:text-amber-400 flex items-center justify-center">
               <Clock className="w-6 h-6" />
             </div>
             <div>
-              <div className="text-xs font-semibold text-slate-400">Slot Belum Dipakai</div>
-              <div className="text-2xl font-extrabold text-amber-400 mt-0.5">{pendingCount}</div>
+              <div className="text-xs font-bold text-[var(--text-desc)]">Slot Belum Dipakai</div>
+              <div className="text-2xl font-extrabold text-amber-500 dark:text-amber-400 mt-0.5">{pendingCount}</div>
             </div>
           </div>
         </div>
 
         {/* Form Add / Import Section */}
-        <div className="glass-panel p-6 rounded-2xl border border-slate-800">
-          <div className="flex items-center gap-2 border-b border-slate-800 pb-4 mb-5">
+        <div className="glass-panel p-6 rounded-2xl border border-[var(--border-main)] shadow-sm">
+          <div className="flex items-center gap-2 border-b border-[var(--border-main)] pb-4 mb-5">
             <button
               onClick={() => setActiveTab('single')}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === 'single'
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                  ? 'btn-brand-primary'
+                  : 'text-[var(--text-desc)] hover:text-[var(--text-header)] hover:bg-[var(--border-main)]'
               }`}
             >
               <UserPlus className="w-4 h-4" />
@@ -275,10 +275,10 @@ export default function AdminMasterUsersPage() {
             </button>
             <button
               onClick={() => setActiveTab('batch')}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === 'batch'
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                  : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                  ? 'btn-brand-primary'
+                  : 'text-[var(--text-desc)] hover:text-[var(--text-header)] hover:bg-[var(--border-main)]'
               }`}
             >
               <FileSpreadsheet className="w-4 h-4" />
@@ -289,7 +289,7 @@ export default function AdminMasterUsersPage() {
           {activeTab === 'single' ? (
             <form onSubmit={handleSingleSubmit} className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-[var(--text-desc)] mb-1.5">
                   Kode UserID Unik <span className="text-rose-400">*</span>
                 </label>
                 <input
@@ -298,12 +298,12 @@ export default function AdminMasterUsersPage() {
                   placeholder="Contoh: TG2-2026-005"
                   value={singleCode}
                   onChange={(e) => setSingleCode(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 font-mono focus:outline-none focus:border-indigo-500 transition-all"
+                  className="w-full bg-[var(--bg-subcard)] border border-[var(--border-main)] rounded-xl px-3.5 py-2 text-sm text-[var(--text-header)] placeholder-[var(--text-muted)] font-mono focus:outline-none focus:border-[#3673FC] transition-all"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-[var(--text-desc)] mb-1.5">
                   Nama Lengkap Peserta <span className="text-rose-400">*</span>
                 </label>
                 <input
@@ -312,12 +312,12 @@ export default function AdminMasterUsersPage() {
                   placeholder="Nama calon peserta"
                   value={singleName}
                   onChange={(e) => setSingleName(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-all"
+                  className="w-full bg-[var(--bg-subcard)] border border-[var(--border-main)] rounded-xl px-3.5 py-2 text-sm text-[var(--text-header)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#3673FC] transition-all"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-[var(--text-desc)] mb-1.5">
                   Catatan / Keterangan (Opsional)
                 </label>
                 <div className="flex items-center gap-2">
@@ -326,12 +326,12 @@ export default function AdminMasterUsersPage() {
                     placeholder="Misal: Batch 2 / Eks-TG1"
                     value={singleNote}
                     onChange={(e) => setSingleNote(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-all"
+                    className="w-full bg-[var(--bg-subcard)] border border-[var(--border-main)] rounded-xl px-3.5 py-2 text-sm text-[var(--text-header)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#3673FC] transition-all"
                   />
                   <button
                     type="submit"
                     disabled={isAdding}
-                    className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shrink-0 transition-all shadow-md shadow-indigo-600/20 disabled:opacity-50"
+                    className="px-4 py-2 rounded-xl btn-brand-primary text-xs shrink-0 transition-all cursor-pointer shadow-md disabled:opacity-50"
                   >
                     {isAdding ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Tambah'}
                   </button>
@@ -341,8 +341,8 @@ export default function AdminMasterUsersPage() {
           ) : (
             <form onSubmit={handleBatchSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-300 mb-1">
-                  Tempelkan Teks CSV (Format per baris: <code className="text-indigo-300 font-mono">UserID, Nama Lengkap, Catatan</code>)
+                <label className="block text-xs font-semibold text-[var(--text-desc)] mb-1">
+                  Tempelkan Teks CSV (Format per baris: <code className="text-[#3673FC] font-mono">UserID, Nama Lengkap, Catatan</code>)
                 </label>
                 <textarea
                   rows={4}
@@ -350,7 +350,7 @@ export default function AdminMasterUsersPage() {
                   placeholder={`TG2-2026-010, Ahmad Fauzi, Batch 2\nTG2-2026-011, Rina Kartika, Batch 2\nTG2-2026-012, Doni Setiawan, Magang 3-gou`}
                   value={batchText}
                   onChange={(e) => setBatchText(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs text-white placeholder-slate-500 font-mono focus:outline-none focus:border-indigo-500 transition-all"
+                  className="w-full bg-[var(--bg-subcard)] border border-[var(--border-main)] rounded-xl p-3 text-xs text-[var(--text-header)] placeholder-[var(--text-muted)] font-mono focus:outline-none focus:border-[#3673FC] transition-all"
                 />
               </div>
 
@@ -358,7 +358,7 @@ export default function AdminMasterUsersPage() {
                 <button
                   type="submit"
                   disabled={isImporting}
-                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs transition-all shadow-md shadow-indigo-600/20 flex items-center gap-2 disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl btn-brand-primary text-xs transition-all flex items-center gap-2 cursor-pointer shadow-md disabled:opacity-50"
                 >
                   {isImporting ? (
                     <>
@@ -378,10 +378,10 @@ export default function AdminMasterUsersPage() {
         </div>
 
         {/* Search & Table Section */}
-        <div className="glass-panel p-6 rounded-2xl border border-slate-800 space-y-4">
+        <div className="glass-panel p-6 rounded-2xl border border-[var(--border-main)] space-y-4 shadow-sm">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <KeyRound className="w-4 h-4 text-indigo-400" />
+            <h3 className="text-base font-bold text-[var(--text-header)] flex items-center gap-2">
+              <KeyRound className="w-4 h-4 text-[#3673FC]" />
               <span>Daftar Whitelist UserID ({filteredUsers.length})</span>
             </h3>
 
@@ -389,13 +389,13 @@ export default function AdminMasterUsersPage() {
             <div className="flex items-center gap-3">
               {/* Search input */}
               <div className="relative">
-                <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder="Cari UserID / Nama..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-48 sm:w-60 bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-all"
+                  className="w-48 sm:w-60 bg-[var(--bg-subcard)] border border-[var(--border-main)] rounded-xl pl-9 pr-3 py-1.5 text-xs text-[var(--text-header)] placeholder-[var(--text-muted)] focus:outline-none focus:border-[#3673FC] transition-all"
                 />
               </div>
 
@@ -403,7 +403,7 @@ export default function AdminMasterUsersPage() {
               <select
                 value={statusFilter}
                 onChange={(e: any) => setStatusFilter(e.target.value)}
-                className="bg-slate-900 border border-slate-700 text-xs text-slate-300 rounded-xl px-3 py-1.5 focus:outline-none focus:border-indigo-500 transition-all"
+                className="bg-[var(--bg-subcard)] border border-[var(--border-main)] text-xs text-[var(--text-desc)] rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#3673FC] transition-all cursor-pointer font-medium"
               >
                 <option value="all">Semua Status</option>
                 <option value="registered">Terdaftar</option>
@@ -413,10 +413,10 @@ export default function AdminMasterUsersPage() {
           </div>
 
           {/* Table */}
-          <div className="overflow-x-auto border border-slate-800 rounded-xl">
+          <div className="overflow-x-auto border border-[var(--border-main)] rounded-xl">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-900/90 text-slate-400 text-[11px] uppercase tracking-wider border-b border-slate-800">
+                <tr className="bg-[var(--bg-subcard)] text-[var(--text-desc)] text-[11px] uppercase tracking-wider border-b border-[var(--border-main)] font-bold">
                   <th className="py-3 px-4">No</th>
                   <th className="py-3 px-4">UserID Unik</th>
                   <th className="py-3 px-4">Nama Lengkap Peserta</th>
@@ -425,41 +425,41 @@ export default function AdminMasterUsersPage() {
                   <th className="py-3 px-4 text-right">Aksi</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/80 text-xs">
+              <tbody className="divide-y divide-[var(--border-main)] text-xs font-medium">
                 {isLoading ? (
                   <tr>
-                    <td colSpan={6} className="py-8 text-center text-slate-400">
-                      <Loader2 className="w-5 h-5 animate-spin mx-auto mb-2 text-indigo-400" />
+                    <td colSpan={6} className="py-8 text-center text-[var(--text-muted)]">
+                      <Loader2 className="w-5 h-5 animate-spin mx-auto mb-2 text-[#3673FC]" />
                       Memuat data Master Users...
                     </td>
                   </tr>
                 ) : filteredUsers.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="py-8 text-center text-slate-400">
+                    <td colSpan={6} className="py-8 text-center text-[var(--text-muted)]">
                       Tidak ada data UserID yang cocok.
                     </td>
                   </tr>
                 ) : (
                   filteredUsers.map((user, idx) => (
-                    <tr key={user.id || user.user_id_code} className="hover:bg-slate-800/40 transition-colors">
-                      <td className="py-3 px-4 text-slate-500 font-mono">{idx + 1}</td>
-                      <td className="py-3 px-4 font-mono font-bold text-indigo-300">
+                    <tr key={user.id || user.user_id_code} className="hover:bg-[var(--bg-subcard)] transition-colors">
+                      <td className="py-3 px-4 text-[var(--text-muted)] font-mono">{idx + 1}</td>
+                      <td className="py-3 px-4 font-mono font-bold text-[#3673FC]">
                         {user.user_id_code}
                       </td>
-                      <td className="py-3 px-4 font-semibold text-white">
+                      <td className="py-3 px-4 font-bold text-[var(--text-header)]">
                         {user.full_name}
                       </td>
-                      <td className="py-3 px-4 text-slate-400">
+                      <td className="py-3 px-4 text-[var(--text-desc)]">
                         {user.note || '-'}
                       </td>
                       <td className="py-3 px-4">
                         {user.is_registered ? (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-semibold">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">
                             <CheckCircle2 className="w-3 h-3" />
                             <span>Terdaftar</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[10px] font-semibold">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-[10px] font-bold">
                             <Clock className="w-3 h-3" />
                             <span>Belum Dipakai</span>
                           </span>
@@ -468,7 +468,7 @@ export default function AdminMasterUsersPage() {
                       <td className="py-3 px-4 text-right">
                         <button
                           onClick={() => handleDelete(user.user_id_code)}
-                          className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-all"
+                          className="p-1.5 rounded-lg text-[var(--text-muted)] hover:text-rose-600 hover:bg-rose-500/10 transition-all cursor-pointer"
                           title="Hapus dari Master Data"
                         >
                           <Trash2 className="w-4 h-4" />
